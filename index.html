@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Francis Salvadori — Services administratifs & tenue de livres</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root { --navy:#1B2A4A;--navy-deep:#111e36;--gold:#C9A84C;--gold-light:#e8c96a;--cream:#F8F5EF;--cream-dark:#EDE8DF;--text:#2a2a2a;--muted:#6a6a6a;--white:#ffffff; }
+  *{margin:0;padding:0;box-sizing:border-box}html{scroll-behavior:smooth}body{font-family:'DM Sans',sans-serif;background:var(--cream);color:var(--text);overflow-x:hidden}
+  nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;justify-content:space-between;align-items:center;padding:1.2rem 4rem;background:rgba(27,42,74,0.96);backdrop-filter:blur(10px)}
+  .nav-left{display:flex;align-items:center;gap:2rem}
+  .nav-logo{font-family:'Cormorant Garamond',serif;font-size:1.3rem;color:var(--gold);letter-spacing:.05em;text-decoration:none}
+  .nav-links{display:flex;gap:2.5rem;list-style:none}
+  .nav-links a{color:rgba(255,255,255,.8);text-decoration:none;font-size:.82rem;letter-spacing:.12em;text-transform:uppercase;transition:color .2s}
+  .nav-links a:hover{color:var(--gold)}
+  .lang-toggle{display:flex;align-items:center;border:1px solid rgba(201,168,76,.5);overflow:hidden}
+  .lang-btn{padding:.32rem .75rem;font-size:.72rem;font-weight:500;letter-spacing:.12em;cursor:pointer;border:none;background:transparent;color:rgba(255,255,255,.5);font-family:'DM Sans',sans-serif;transition:all .2s}
+  .lang-btn.active{background:var(--gold);color:var(--navy-deep)}
+  .lang-btn:not(.active):hover{color:var(--gold)}
+  .lang-divider{width:1px;height:18px;background:rgba(201,168,76,.4)}
+  #hero{min-height:100vh;background:var(--navy-deep);display:flex;align-items:center;position:relative;overflow:hidden}
+  .hero-bg{position:absolute;inset:0;background:radial-gradient(ellipse 60% 50% at 80% 50%,rgba(201,168,76,.08) 0%,transparent 60%),radial-gradient(ellipse 40% 60% at 20% 80%,rgba(27,42,74,.8) 0%,transparent 70%)}
+  .hero-line{position:absolute;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,rgba(201,168,76,.3),transparent);top:50%;animation:lineFade 3s ease-in-out infinite alternate}
+  @keyframes lineFade{from{opacity:.3}to{opacity:.8}}
+  .hero-content{position:relative;z-index:2;padding:8rem 4rem 4rem;max-width:760px}
+  .hero-eyebrow{font-size:.75rem;letter-spacing:.25em;text-transform:uppercase;color:var(--gold);margin-bottom:1.5rem;opacity:0;animation:fadeUp .8s .2s forwards}
+  .hero-name{font-family:'Cormorant Garamond',serif;font-size:clamp(3rem,7vw,5.5rem);font-weight:300;color:var(--white);line-height:1.05;margin-bottom:.5rem;opacity:0;animation:fadeUp .8s .4s forwards}
+  .hero-services{font-size:.78rem;letter-spacing:.18em;text-transform:uppercase;color:rgba(255,255,255,.55);margin-bottom:1.8rem;opacity:0;animation:fadeUp .8s .55s forwards}
+  .hero-tagline{font-size:1.05rem;font-weight:300;color:rgba(255,255,255,.65);line-height:1.7;max-width:520px;margin-bottom:2.5rem;opacity:0;animation:fadeUp .8s .6s forwards}
+  .hero-cta{display:inline-flex;align-items:center;gap:.75rem;padding:.9rem 2.2rem;background:var(--gold);color:var(--navy-deep);text-decoration:none;font-size:.82rem;font-weight:500;letter-spacing:.1em;text-transform:uppercase;transition:all .25s;opacity:0;animation:fadeUp .8s .8s forwards}
+  .hero-cta:hover{background:var(--gold-light);transform:translateY(-2px)}
+  .hero-badge{position:absolute;right:4rem;bottom:3rem;display:flex;flex-direction:column;align-items:center;gap:.5rem;color:rgba(255,255,255,.35);font-size:.7rem;letter-spacing:.15em;text-transform:uppercase;opacity:0;animation:fadeUp .8s 1.2s forwards}
+  .hero-badge::before{content:'';width:1px;height:50px;background:linear-gradient(to bottom,transparent,rgba(201,168,76,.5))}
+  @keyframes fadeUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+  section{padding:6rem 4rem}
+  .section-label{font-size:.7rem;letter-spacing:.3em;text-transform:uppercase;color:var(--gold);margin-bottom:.8rem}
+  .section-title{font-family:'Cormorant Garamond',serif;font-size:clamp(2rem,4vw,3rem);font-weight:300;color:var(--navy);line-height:1.2;margin-bottom:2rem}
+  #about{background:var(--white);display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:center}
+  .about-text p{font-size:1rem;line-height:1.85;color:#444;margin-bottom:1.2rem}
+  .about-stats{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem}
+  .stat-box{padding:1.8rem;background:var(--cream);border-left:3px solid var(--gold);transition:transform .2s}
+  .stat-box:hover{transform:translateX(4px)}
+  .stat-number{font-family:'Cormorant Garamond',serif;font-size:2.8rem;font-weight:300;color:var(--navy);line-height:1;margin-bottom:.3rem}
+  .stat-label{font-size:.78rem;color:var(--muted);line-height:1.4}
+  .lang-badge{display:inline-block;padding:.3rem .8rem;background:var(--navy);color:var(--gold);font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;margin-top:1.5rem}
+  #services{background:var(--cream-dark)}
+  .services-intro{max-width:600px;font-size:1rem;line-height:1.8;color:#555;margin-bottom:3.5rem}
+  .services-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem}
+  .service-card{background:var(--white);padding:2.2rem;position:relative;overflow:hidden;transition:transform .25s,box-shadow .25s}
+  .service-card::before{content:'';position:absolute;bottom:0;left:0;right:0;height:3px;background:var(--gold);transform:scaleX(0);transition:transform .3s;transform-origin:left}
+  .service-card:hover{transform:translateY(-4px);box-shadow:0 12px 40px rgba(0,0,0,.08)}
+  .service-card:hover::before{transform:scaleX(1)}
+  .service-card.full-width{grid-column:1/-1}
+  .service-icon{font-size:1.8rem;margin-bottom:1rem}
+  .service-title{font-family:'Cormorant Garamond',serif;font-size:1.3rem;font-weight:600;color:var(--navy);margin-bottom:.8rem}
+  .service-desc{font-size:.88rem;color:var(--muted);line-height:1.7}
+  .service-list{margin-top:1rem;list-style:none}
+  .service-list li{font-size:.82rem;color:#555;padding:.25rem 0;padding-left:1rem;position:relative}
+  .service-list li::before{content:'–';position:absolute;left:0;color:var(--gold)}
+  .service-list-cols{display:grid;grid-template-columns:1fr 1fr;gap:0 2rem;margin-top:1rem;align-items:start}.service-list-cols .service-list{margin-top:0}
+  #why{background:var(--navy);color:var(--white)}
+  #why .section-title{color:var(--white)}
+  .why-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:2rem;margin-top:1rem}
+  .why-item{display:flex;gap:1.2rem;align-items:flex-start;padding:1.5rem;border:1px solid rgba(201,168,76,.15);transition:border-color .25s}
+  .why-item:hover{border-color:rgba(201,168,76,.5)}
+  .why-icon{font-size:1.4rem;flex-shrink:0;margin-top:.1rem}
+  .why-title{font-family:'Cormorant Garamond',serif;font-size:1.15rem;font-weight:600;margin-bottom:.4rem;color:var(--gold)}
+  .why-text{font-size:.87rem;color:rgba(255,255,255,.65);line-height:1.65}
+  #contact{background:var(--cream);display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:start}
+  .contact-text p{font-size:1rem;line-height:1.8;color:#555;margin-bottom:1.2rem}
+  .contact-details{display:flex;flex-direction:column;gap:.8rem;margin-top:1.5rem}
+  .contact-item{display:flex;align-items:center;gap:1rem;padding:.9rem 1.2rem;background:var(--white);border-left:3px solid var(--gold);text-decoration:none;color:var(--text);transition:transform .2s}
+  .contact-item:hover{transform:translateX(4px)}
+  .contact-item-icon{font-size:1rem}
+  .contact-item-info{display:flex;flex-direction:column}
+  .contact-item-label{font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+  .contact-item-value{font-size:.88rem;font-weight:500;color:var(--navy)}
+  .contact-form-wrapper{background:var(--white);padding:2.5rem}
+  .form-row{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+  .form-group{margin-bottom:1.2rem}
+  .contact-form-wrapper label{display:block;font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;color:var(--navy);margin-bottom:.4rem;font-weight:500}
+  .contact-form-wrapper input,.contact-form-wrapper select,.contact-form-wrapper textarea{width:100%;padding:.75rem 1rem;border:1px solid #ddd;background:var(--cream);font-family:'DM Sans',sans-serif;font-size:.9rem;color:#333;outline:none;transition:border-color .2s,background .2s;-webkit-appearance:none;border-radius:0}
+  .contact-form-wrapper input:focus,.contact-form-wrapper select:focus,.contact-form-wrapper textarea:focus{border-color:var(--gold);background:var(--white)}
+  .contact-form-wrapper textarea{resize:vertical;min-height:110px}
+  .form-submit{width:100%;padding:.95rem;background:var(--navy);color:var(--gold);border:none;font-family:'DM Sans',sans-serif;font-size:.82rem;font-weight:500;letter-spacing:.15em;text-transform:uppercase;cursor:pointer;transition:background .25s,transform .15s;margin-top:.3rem}
+  .form-submit:hover{background:var(--gold);color:var(--navy);transform:translateY(-1px)}
+  .form-submit:disabled{opacity:.6;cursor:not-allowed;transform:none}
+  .form-privacy{font-size:.72rem;color:var(--muted);text-align:center;margin-top:.8rem}
+  .form-success{display:none;text-align:center;padding:3rem 1rem}
+  .form-success .check{font-size:2.5rem;margin-bottom:1rem}
+  .form-success h3{font-family:'Cormorant Garamond',serif;font-size:1.6rem;font-weight:300;color:var(--navy);margin-bottom:.5rem}
+  .form-success p{font-size:.88rem;color:var(--muted)}
+  footer{background:var(--navy-deep);padding:2rem 4rem;display:flex;justify-content:space-between;align-items:center}
+  .footer-name{font-family:'Cormorant Garamond',serif;color:var(--gold);font-size:1rem}
+  .footer-note{font-size:.75rem;color:rgba(255,255,255,.35)}
+  @media(max-width:900px){nav{padding:1rem 1.5rem}.nav-links{display:none}section{padding:4rem 1.5rem}#hero{min-height:90vh}.hero-content{padding:6rem 1.5rem 3rem}.hero-badge{display:none}#about,#contact{grid-template-columns:1fr;gap:2.5rem}.services-grid{grid-template-columns:1fr}.service-list-cols{grid-template-columns:1fr}.why-grid{grid-template-columns:1fr}.about-stats{grid-template-columns:1fr 1fr}.form-row{grid-template-columns:1fr}footer{flex-direction:column;gap:.5rem;text-align:center}}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-left">
+    <a href="#hero" class="nav-logo">Francis Salvadori</a>
+    <ul class="nav-links">
+      <li><a href="#about" id="nav-about">&#192; propos</a></li>
+      <li><a href="#services" id="nav-services">Services</a></li>
+      <li><a href="#why" id="nav-why">Pourquoi moi</a></li>
+      <li><a href="#contact" id="nav-contact">Contact</a></li>
+    </ul>
+  </div>
+  <div class="lang-toggle">
+    <button class="lang-btn active" id="btn-fr" onclick="setLang('fr')">FR</button>
+    <div class="lang-divider"></div>
+    <button class="lang-btn" id="btn-en" onclick="setLang('en')">EN</button>
+  </div>
+</nav>
+
+<section id="hero">
+  <div class="hero-bg"></div><div class="hero-line"></div>
+  <div class="hero-content">
+    <p class="hero-eyebrow" id="hero-eyebrow">Moncton, N.-B. &nbsp;&middot;&nbsp; Bilingue FR/EN</p>
+    <h1 class="hero-name">Francis Salvadori</h1>
+    <p class="hero-services" id="hero-services">Conseil organisationnel &nbsp;&middot;&nbsp; Soutien administratif &nbsp;&middot;&nbsp; Tenue de livres &nbsp;&middot;&nbsp; Assistant virtuel</p>
+    <p class="hero-tagline" id="hero-tagline">Services administratifs et tenue de livres pour OBNL, petites entreprises et professionnels ind&eacute;pendants &mdash; avec 25 ans de fiabilit&eacute; &eacute;prouv&eacute;e.</p>
+    <a href="#contact" class="hero-cta" id="hero-cta">Me contacter &rarr;</a>
+  </div>
+  <div class="hero-badge"><span id="scroll-label">D&eacute;filer</span></div>
+</section>
+
+<section id="about">
+  <div class="about-text">
+    <p class="section-label" id="about-label">&Agrave; propos</p>
+    <h2 class="section-title" id="about-title">Fiable. Organis&eacute;.<br>Sinc&egrave;rement engag&eacute;.</h2>
+    <p id="about-p1">Avec plus de 25 ans d&rsquo;exp&eacute;rience professionnelle en gouvernement, organismes sans but lucratif et leadership communautaire, j&rsquo;offre une combinaison rare de rigueur financi&egrave;re et d&rsquo;expertise administrative concr&egrave;te.</p>
+    <p id="about-p2">Bas&eacute; &agrave; Moncton, je travaille avec des clients qui ont besoin de quelqu&rsquo;un en qui ils peuvent avoir confiance &mdash; quelqu&rsquo;un qui se pr&eacute;sente, pose les bonnes questions et prend soin des d&eacute;tails pour que vous puissiez vous concentrer sur l&rsquo;essentiel.</p>
+    <span class="lang-badge">&#127464;&#127462; Bilingue &middot; Bilingual FR / EN</span>
+  </div>
+  <div class="about-stats">
+    <div class="stat-box"><div class="stat-number">25+</div><div class="stat-label" id="stat1">Ans d&rsquo;exp&eacute;rience professionnelle</div></div>
+    <div class="stat-box"><div class="stat-number">15+</div><div class="stat-label" id="stat2">Ans comme tr&eacute;sorier d&rsquo;OBNL</div></div>
+    <div class="stat-box"><div class="stat-number">2</div><div class="stat-label" id="stat3">Langues &middot; Fran&ccedil;ais &amp; anglais</div></div>
+    <div class="stat-box"><div class="stat-number">100%</div><div class="stat-label" id="stat4">Confidentialit&eacute; garantie</div></div>
+  </div>
+</section>
+
+<section id="services">
+  <p class="section-label" id="services-label">Ce que j&rsquo;offre</p>
+  <h2 class="section-title">Services</h2>
+  <p class="services-intro" id="services-intro">Engagements flexibles &mdash; aucun engagement &agrave; long terme requis. Que vous ayez besoin d&rsquo;un soutien continu ou d&rsquo;aide pour un projet pr&eacute;cis, je m&rsquo;adapte &agrave; vos besoins et &agrave; votre budget.</p>
+  <div class="services-grid">
+    <div class="service-card full-width">
+      <div class="service-icon">&#127919;</div>
+      <div class="service-title" id="s1-title">Conseil organisationnel</div>
+      <p class="service-desc" id="s1-desc">Pour mieux vous organiser &mdash; je ne fais pas que ex&eacute;cuter des t&acirc;ches, je vous aide &agrave; b&acirc;tir de meilleurs syst&egrave;mes et processus.</p>
+      <div class="service-list-cols">
+        <ul class="service-list">
+          <li id="s1-a1">R&eacute;vision et optimisation des processus</li>
+          <li id="s1-a2">S&eacute;lection et implantation d&rsquo;outils de gestion</li>
+          <li id="s1-a3">Mise en place et formation aux logiciels</li>
+        </ul>
+        <ul class="service-list">
+          <li id="s1-b1">Structuration des flux de travail</li>
+          <li id="s1-b2">Soutien-conseil continu</li>
+          <li id="s1-b3">Accompagnement au changement</li>
+        </ul>
+      </div>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">&#128193;</div>
+      <div class="service-title" id="s2-title">Soutien administratif</div>
+      <p class="service-desc" id="s2-desc">Soutien op&eacute;rationnel pour que votre quotidien se d&eacute;roule sans accroc.</p>
+      <ul class="service-list">
+        <li id="s2-1">Gestion des courriels et de la correspondance</li>
+        <li id="s2-2">Classement et organisation des documents</li>
+        <li id="s2-3">R&eacute;daction et mise en forme de documents</li>
+        <li id="s2-4">Suivi de projets et coordination</li>
+        <li id="s2-5">Pr&eacute;paration de r&eacute;unions et proc&egrave;s-verbaux</li>
+        <li id="s2-6">Soutien g&eacute;n&eacute;ral aux op&eacute;rations de bureau</li>
+      </ul>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">&#128218;</div>
+      <div class="service-title" id="s3-title">Tenue de livres</div>
+      <p class="service-desc" id="s3-desc">Gestion rigoureuse et fiable de vos registres financiers.</p>
+      <ul class="service-list">
+        <li id="s3-1">Enregistrement des transactions</li>
+        <li id="s3-2">R&eacute;conciliations bancaires et cartes</li>
+        <li id="s3-3">Comptes &agrave; recevoir et &agrave; payer</li>
+        <li id="s3-4">Traitement des rapports de d&eacute;penses</li>
+        <li id="s3-5">Suivi budg&eacute;taire</li>
+        <li id="s3-6">Rapports financiers</li>
+        <li id="s3-7">Rapports fiscaux et remises gouvernementales</li>
+        <li id="s3-8">Gestion de la paie</li>
+        <li id="s3-9">Suivi des subventions</li>
+        <li id="s3-10">Rapports pour conseil d&rsquo;administration</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="why">
+  <p class="section-label" id="why-label">Pourquoi travailler avec moi</p>
+  <h2 class="section-title" id="why-title">La diff&eacute;rence que vous ressentirez</h2>
+  <div class="why-grid">
+    <div class="why-item"><span class="why-icon">&#128274;</span><div><div class="why-title" id="w1-title">Confidentialit&eacute; totale</div><p class="why-text" id="w1-text">Vos informations financi&egrave;res et organisationnelles restent strictement entre nous. La discr&eacute;tion est non n&eacute;gociable.</p></div></div>
+    <div class="why-item"><span class="why-icon">&#9889;</span><div><div class="why-title" id="w2-title">Flexible et agile</div><p class="why-text" id="w2-text">Aucun engagement &agrave; long terme requis. Je m&rsquo;adapte &agrave; votre horaire, votre volume et votre r&eacute;alit&eacute;.</p></div></div>
+    <div class="why-item"><span class="why-icon">&#127919;</span><div><div class="why-title" id="w3-title">Exp&eacute;rience de haut niveau</div><p class="why-text" id="w3-text">25+ ans de rigueur professionnelle signifient moins d&rsquo;erreurs, des r&eacute;sultats plus rapides et quelqu&rsquo;un qui anticipe les probl&egrave;mes.</p></div></div>
+    <div class="why-item"><span class="why-icon">&#128172;</span><div><div class="why-title" id="w4-title">Service bilingue</div><p class="why-text" id="w4-text">Parfaitement &agrave; l&rsquo;aise pour vous servir en fran&ccedil;ais ou en anglais &mdash; selon ce qui vous convient le mieux.</p></div></div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="contact-text">
+    <p class="section-label" id="contact-label">Parlons-en</p>
+    <h2 class="section-title" id="contact-title">Pr&ecirc;t &agrave; simplifier votre gestion&nbsp;?</h2>
+    <p id="contact-p1">Que vous ayez un besoin pr&eacute;cis en t&ecirc;te ou que vous souhaitiez simplement explorer ce qui est possible, j&rsquo;adorerais avoir une conversation. Sans pression, sans engagement.</p>
+    <p id="contact-p2">Je suis bas&eacute; &agrave; Moncton, N.-B. et disponible pour des mandats locaux comme &agrave; distance.</p>
+    <div class="contact-details">
+      <a href="mailto:frsalvadori@gmail.com" class="contact-item">
+        <span class="contact-item-icon">&#9993;</span>
+        <div class="contact-item-info"><span class="contact-item-label" id="c-email-label">Courriel</span><span class="contact-item-value">frsalvadori@gmail.com</span></div>
+      </a>
+      <a href="tel:+15069065545" class="contact-item">
+        <span class="contact-item-icon">&#128222;</span>
+        <div class="contact-item-info"><span class="contact-item-label" id="c-phone-label">T&eacute;l&eacute;phone</span><span class="contact-item-value">506-906-5545</span></div>
+      </a>
+      <a href="https://www.linkedin.com/in/francissalvadori" target="_blank" class="contact-item">
+        <span class="contact-item-icon">&#128188;</span>
+        <div class="contact-item-info"><span class="contact-item-label">LinkedIn</span><span class="contact-item-value">linkedin.com/in/francissalvadori</span></div>
+      </a>
+      <div class="contact-item">
+        <span class="contact-item-icon">&#128205;</span>
+        <div class="contact-item-info"><span class="contact-item-label" id="c-loc-label">Lieu</span><span class="contact-item-value" id="c-loc-value">Moncton, Nouveau-Brunswick</span></div>
+      </div>
+    </div>
+  </div>
+  <div class="contact-form-wrapper">
+    <div id="form-area">
+      <div class="form-row">
+        <div class="form-group"><label for="fname" id="lbl-name">Nom</label><input type="text" id="fname" name="name"></div>
+        <div class="form-group"><label for="forg" id="lbl-org">Organisation</label><input type="text" id="forg" name="organization"></div>
+      </div>
+      <div class="form-group"><label for="femail" id="lbl-email">Courriel</label><input type="email" id="femail" name="email"></div>
+      <div class="form-group">
+        <label for="fservice" id="lbl-service">Service d&rsquo;int&eacute;r&ecirc;t</label>
+        <select id="fservice" name="service">
+          <option value="" disabled selected id="opt-default">Choisir un service&hellip;</option>
+          <option id="opt-s1">Conseil organisationnel</option>
+          <option id="opt-s2">Soutien administratif</option>
+          <option id="opt-s3">Tenue de livres</option>
+          <option id="opt-s4">Assistant virtuel</option>
+          <option id="opt-snone">Pas encore certain(e)</option>
+        </select>
+      </div>
+      <div class="form-group"><label for="fmessage" id="lbl-message">Message</label><textarea id="fmessage" name="message"></textarea></div>
+      <button type="button" id="form-btn" class="form-submit" onclick="submitForm()">Envoyer &rarr;</button>
+      <p class="form-privacy" id="form-privacy">&#128274; Vos informations sont strictement confidentielles.</p>
+    </div>
+    <div class="form-success" id="form-success">
+      <div class="check">&#9989;</div>
+      <h3 id="success-title">Message envoy&eacute;&nbsp;!</h3>
+      <p id="success-text">Merci &mdash; je vous reviens dans un d&eacute;lai d&rsquo;un jour ouvrable.</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <span class="footer-name">Francis Salvadori</span>
+  <span class="footer-note" id="footer-note">Conseil organisationnel &middot; Soutien administratif &middot; Tenue de livres &middot; Assistant virtuel &middot; Moncton, N.-B.</span>
+</footer>
+
+<script>
+var currentLang='fr';
+var T={
+  fr:{lang:'fr',title:'Francis Salvadori \u2014 Services administratifs & tenue de livres','hero-eyebrow':'Moncton, N.-B.\u00a0\u00b7\u00a0Bilingue FR/EN','hero-services':'Conseil organisationnel\u00a0\u00b7\u00a0Soutien administratif\u00a0\u00b7\u00a0Tenue de livres\u00a0\u00b7\u00a0Assistant virtuel','hero-tagline':'Services administratifs et tenue de livres pour OBNL, petites entreprises et professionnels ind\u00e9pendants \u2014 avec 25 ans de fiabilit\u00e9 \u00e9prouv\u00e9e.','hero-cta':'Me contacter \u2192','scroll-label':'D\u00e9filer','nav-about':'\u00c0 propos','nav-services':'Services','nav-why':'Pourquoi moi','nav-contact':'Contact','about-label':'\u00c0 propos','about-title':'Fiable. Organis\u00e9.<br>Sinc\u00e8rement engag\u00e9.','about-p1':'Avec plus de 25 ans d\u2019exp\u00e9rience professionnelle en gouvernement, organismes sans but lucratif et leadership communautaire, j\u2019offre une combinaison rare de rigueur financi\u00e8re et d\u2019expertise administrative concr\u00e8te.','about-p2':'Bas\u00e9 \u00e0 Moncton, je travaille avec des clients qui ont besoin de quelqu\u2019un en qui ils peuvent avoir confiance \u2014 quelqu\u2019un qui se pr\u00e9sente, pose les bonnes questions et prend soin des d\u00e9tails pour que vous puissiez vous concentrer sur l\u2019essentiel.','stat1':'Ans d\u2019exp\u00e9rience professionnelle','stat2':'Ans comme tr\u00e9sorier d\u2019OBNL','stat3':'Langues \u00b7 Fran\u00e7ais & anglais','stat4':'Confidentialit\u00e9 garantie','services-label':'Ce que j\u2019offre','services-intro':'Engagements flexibles \u2014 aucun engagement \u00e0 long terme requis. Que vous ayez besoin d\u2019un soutien continu ou d\u2019aide pour un projet pr\u00e9cis, je m\u2019adapte \u00e0 vos besoins et \u00e0 votre budget.','s1-title':'Conseil organisationnel','s1-desc':'Pour mieux vous organiser \u2014 je ne fais pas que ex\u00e9cuter des t\u00e2ches, je vous aide \u00e0 b\u00e2tir de meilleurs syst\u00e8mes et processus.','s1-a1':'R\u00e9vision et optimisation des processus','s1-a2':'S\u00e9lection et implantation d\u2019outils de gestion','s1-a3':'Mise en place et formation aux logiciels','s1-b1':'Structuration des flux de travail','s1-b2':'Soutien-conseil continu','s1-b3':'Accompagnement au changement','s2-title':'Soutien administratif','s2-desc':'Soutien op\u00e9rationnel pour que votre quotidien se d\u00e9roule sans accroc.','s2-1':'Gestion des courriels et de la correspondance','s2-2':'Classement et organisation des documents','s2-3':'R\u00e9daction et mise en forme de documents','s2-4':'Suivi de projets et coordination','s2-5':'Pr\u00e9paration de r\u00e9unions et proc\u00e8s-verbaux','s2-6':'Soutien g\u00e9n\u00e9ral aux op\u00e9rations de bureau','s3-title':'Tenue de livres','s3-desc':'Gestion rigoureuse et fiable de vos registres financiers.','s3-1':'Enregistrement des transactions','s3-2':'R\u00e9conciliations bancaires et cartes','s3-3':'Comptes \u00e0 recevoir et \u00e0 payer','s3-4':'Traitement des rapports de d\u00e9penses','s3-5':'Suivi budg\u00e9taire','s3-6':'Rapports financiers','s3-7':'Rapports fiscaux et remises gouvernementales','s3-8':'Gestion de la paie','s3-9':'Suivi des subventions','s3-10':'Rapports pour conseil d\u2019administration','why-label':'Pourquoi travailler avec moi','why-title':'La diff\u00e9rence que vous ressentirez','w1-title':'Confidentialit\u00e9 totale','w1-text':'Vos informations financi\u00e8res et organisationnelles restent strictement entre nous. La discr\u00e9tion est non n\u00e9gociable.','w2-title':'Flexible et agile','w2-text':'Aucun engagement \u00e0 long terme requis. Je m\u2019adapte \u00e0 votre horaire, votre volume et votre r\u00e9alit\u00e9.','w3-title':'Exp\u00e9rience de haut niveau','w3-text':'25+ ans de rigueur professionnelle signifient moins d\u2019erreurs, des r\u00e9sultats plus rapides et quelqu\u2019un qui anticipe les probl\u00e8mes.','w4-title':'Service bilingue','w4-text':'Parfaitement \u00e0 l\u2019aise pour vous servir en fran\u00e7ais ou en anglais \u2014 selon ce qui vous convient le mieux.','contact-label':'Parlons-en','contact-title':'Pr\u00eat \u00e0 simplifier votre gestion\u00a0?','contact-p1':'Que vous ayez un besoin pr\u00e9cis en t\u00eate ou que vous souhaitiez simplement explorer ce qui est possible, j\u2019adorerais avoir une conversation. Sans pression, sans engagement.','contact-p2':'Je suis bas\u00e9 \u00e0 Moncton, N.-B. et disponible pour des mandats locaux comme \u00e0 distance.','c-email-label':'Courriel','c-phone-label':'T\u00e9l\u00e9phone','c-loc-label':'Lieu','c-loc-value':'Moncton, Nouveau-Brunswick','lbl-name':'Nom','lbl-org':'Organisation','lbl-email':'Courriel','lbl-service':'Service d\u2019int\u00e9r\u00eat','lbl-message':'Message','opt-default':'Choisir un service\u2026','opt-s1':'Conseil organisationnel','opt-s2':'Soutien administratif','opt-s3':'Tenue de livres','opt-s4':'Assistant virtuel','opt-snone':'Pas encore certain(e)','form-btn':'Envoyer \u2192','form-privacy':'\uD83D\uDD12 Vos informations sont strictement confidentielles.','success-title':'Message envoy\u00e9\u00a0!','success-text':'Merci \u2014 je vous reviens dans un d\u00e9lai d\u2019un jour ouvrable.','footer-note':'Conseil organisationnel \u00b7 Soutien administratif \u00b7 Tenue de livres \u00b7 Assistant virtuel \u00b7 Moncton, N.-B.'},
+  en:{lang:'en',title:'Francis Salvadori \u2014 Bookkeeping & Administrative Services','hero-eyebrow':'Moncton, NB\u00a0\u00b7\u00a0Bilingual FR/EN','hero-services':'Organizational Consulting\u00a0\u00b7\u00a0Administrative Support\u00a0\u00b7\u00a0Bookkeeping\u00a0\u00b7\u00a0Virtual Assistant','hero-tagline':'Bookkeeping & administrative services for non-profits, small businesses, and independent professionals \u2014 with 25 years of proven reliability.','hero-cta':'Get in touch \u2192','scroll-label':'Scroll','nav-about':'About','nav-services':'Services','nav-why':'Why Me','nav-contact':'Contact','about-label':'About','about-title':'Reliable. Organized.<br>Genuinely invested.','about-p1':'With over 25 years of professional experience spanning government, non-profit organizations, and community leadership, I offer a rare combination of financial rigour and practical administrative expertise.','about-p2':'Based in Moncton, I work with clients who need someone they can trust \u2014 someone who shows up, asks the right questions, and takes care of the details so you can focus on what matters most.','stat1':'Years of professional experience','stat2':'Years as non-profit treasurer','stat3':'Languages \u00b7 English & French','stat4':'Confidentiality guaranteed','services-label':'What I offer','services-intro':'Flexible engagements \u2014 no long-term commitment required. Whether you need ongoing support or help for a specific project, I adapt to your needs and your budget.','s1-title':'Organizational Consulting','s1-desc':'Helping you work smarter \u2014 I don\u2019t just execute tasks, I help you build better systems and processes so your organization runs more efficiently.','s1-a1':'Process review & optimization','s1-a2':'Selection & implementation of management tools','s1-a3':'Bookkeeping & admin software setup and training','s1-b1':'Workflow structuring for small organizations','s1-b2':'Ongoing advisory support','s1-b3':'Change management guidance','s2-title':'Administrative Support','s2-desc':'Operational support to keep your day-to-day running smoothly.','s2-1':'Email & correspondence management','s2-2':'Filing & document organization','s2-3':'Document drafting & formatting','s2-4':'Project tracking & coordination','s2-5':'Meeting prep & minutes','s2-6':'General office operations support','s3-title':'Bookkeeping','s3-desc':'Accurate, reliable financial records management.','s3-1':'Transaction recording','s3-2':'Bank & credit card reconciliations','s3-3':'Accounts receivable & payable','s3-4':'Expense claims processing','s3-5':'Budget tracking','s3-6':'Financial reports','s3-7':'Tax reports & government remittances','s3-8':'Payroll management','s3-9':'Grant tracking','s3-10':'Board reports','why-label':'Why work with me','why-title':'The difference you\u2019ll feel','w1-title':'Full Confidentiality','w1-text':'Your financial and organizational information stays strictly between us. Discretion is non-negotiable.','w2-title':'Flexible & Agile','w2-text':'No long-term commitment required. I adapt to your schedule, your volume, and your reality.','w3-title':'Senior-Level Experience','w3-text':'25+ years of professional discipline means fewer errors, faster results, and someone who anticipates problems before they arise.','w4-title':'Bilingual Service','w4-text':'Fully comfortable serving you in English or French \u2014 whichever feels right for you and your organization.','contact-label':'Let\u2019s talk','contact-title':'Ready to simplify your admin?','contact-p1':'Whether you have a specific need in mind or just want to explore what\u2019s possible, I\u2019d love to have a conversation. No pressure, no commitment.','contact-p2':'I\u2019m based in Moncton, NB and available for local as well as remote engagements.','c-email-label':'Email','c-phone-label':'Phone','c-loc-label':'Location','c-loc-value':'Moncton, New Brunswick','lbl-name':'Name','lbl-org':'Organization','lbl-email':'Email','lbl-service':'Service of interest','lbl-message':'Message','opt-default':'Select a service\u2026','opt-s1':'Organizational Consulting','opt-s2':'Administrative Support','opt-s3':'Bookkeeping','opt-s4':'Virtual Assistant','opt-snone':'Not sure yet','form-btn':'Send message \u2192','form-privacy':'\uD83D\uDD12 Your information stays strictly confidential.','success-title':'Message sent!','success-text':'Thank you \u2014 I\'ll be in touch within one business day.','footer-note':'Organizational Consulting \u00b7 Administrative Support \u00b7 Bookkeeping \u00b7 Virtual Assistant \u00b7 Moncton, NB'}
+};
+var IDS=['hero-eyebrow','hero-services','hero-tagline','hero-cta','scroll-label','nav-about','nav-services','nav-why','nav-contact','about-label','about-title','about-p1','about-p2','stat1','stat2','stat3','stat4','services-label','services-intro','s1-title','s1-desc','s1-a1','s1-a2','s1-a3','s1-b1','s1-b2','s1-b3','s2-title','s2-desc','s2-1','s2-2','s2-3','s2-4','s2-5','s2-6','s3-title','s3-desc','s3-1','s3-2','s3-3','s3-4','s3-5','s3-6','s3-7','s3-8','s3-9','s3-10','why-label','why-title','w1-title','w1-text','w2-title','w2-text','w3-title','w3-text','w4-title','w4-text','contact-label','contact-title','contact-p1','contact-p2','c-email-label','c-phone-label','c-loc-label','c-loc-value','lbl-name','lbl-org','lbl-email','lbl-service','lbl-message','opt-default','opt-s1','opt-s2','opt-s3','opt-s4','opt-snone','form-btn','form-privacy','success-title','success-text','footer-note'];
+function setLang(lang){
+  currentLang=lang;
+  var d=T[lang];
+  document.documentElement.lang=d.lang;
+  document.title=d.title;
+  document.getElementById('btn-fr').classList.toggle('active',lang==='fr');
+  document.getElementById('btn-en').classList.toggle('active',lang==='en');
+  IDS.forEach(function(id){var el=document.getElementById(id);if(el&&d[id]!==undefined)el.innerHTML=d[id];});
+}
+async function submitForm(){
+  var btn=document.getElementById('form-btn');
+  var name=document.getElementById('fname').value.trim();
+  var email=document.getElementById('femail').value.trim();
+  var msg=document.getElementById('fmessage').value.trim();
+  if(!name||!email||!msg){alert(currentLang==='fr'?'Veuillez remplir les champs obligatoires.':'Please fill in the required fields.');return;}
+  var orig=btn.textContent;
+  btn.disabled=true;btn.textContent='...';
+  try{
+    var fd=new FormData();
+    fd.append('name',name);fd.append('organization',document.getElementById('forg').value);
+    fd.append('email',email);fd.append('service',document.getElementById('fservice').value);
+    fd.append('message',msg);
+    var res=await fetch('https://formspree.io/f/xjglnglg',{method:'POST',body:fd,headers:{'Accept':'application/json'}});
+    if(res.ok){document.getElementById('form-area').style.display='none';document.getElementById('form-success').style.display='block';}
+    else{btn.disabled=false;btn.textContent=orig;alert(currentLang==='fr'?'Erreur, veuillez r\u00e9essayer.':'Error, please try again.');}
+  }catch(e){btn.disabled=false;btn.textContent=orig;}
+}
+</script>
+</body>
+</html>
